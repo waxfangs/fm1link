@@ -1,0 +1,20 @@
+name: Build FM1 Link
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+      - name: Build for ARM64 (TrimUI Brick)
+        run: sh build-docker.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fm1link-knulli-port
+          path: dist/ports
